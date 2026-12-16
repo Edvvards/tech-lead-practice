@@ -45,4 +45,4 @@ node_modules/
 .DS_Store
 
 # PMD cache
-.pmdCache
+.pmdCachetmp-test/
