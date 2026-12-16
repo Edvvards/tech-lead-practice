@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField>
+    <fullName>Sku__c</fullName>
+    <type>Text</type>
+    <length>255</length>
+    <inlineHelpText />
+    <required>false</required>
+    <unique>true</unique>
+    <externalId>false</externalId>
+    <description>SKU of product</description>
+    <label>Sku</label>
+    <securityClassification>Internal</securityClassification>
+</CustomField>
