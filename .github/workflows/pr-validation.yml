@@ -1,0 +1,30 @@
+name: PR validate
+
+on:
+  pull_request:
+    branches: [master] # Only PRs into your trunk
+  workflow_dispatch: # Manual "Run workflow" button, handy for testing
+
+permissions:
+  contents: read # The job only reads code, so it gets no write access
+
+jobs:
+  format: # Becomes the "format" check on the PR
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Get your code onto the empty runner
+      - uses: actions/checkout@v7
+
+      # 2. Install Node: the runner's default version may not match yours
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22" # Match what you use locally (check with: node -v)
+          cache: npm # Reuses downloaded packages between runs, so it's faster
+
+      # 3. Install exactly what's in package-lock.json
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. The gate: the same command you run locally. It exits 1 if anything is unformatted
+      - name: Check formatting
+        run: npm run prettier:verify
