@@ -1,0 +1,21 @@
+name: Example workflow
+
+on:
+  pull_request: # Runs when a PR is opened, or new commits are pushed to it...
+    branches: [main] # ...but only if the PR targets main
+  workflow_dispatch: # Adds a manual "Run workflow" button in the Actions tab
+
+jobs:
+  hello: # Job ID. This becomes the check's name on the PR
+    runs-on: ubuntu-latest # A fresh Linux machine, created for this job and thrown away after
+    steps:
+      - name: Say hello
+        run: echo "Triggered by ${{ github.event_name }} on ${{ github.ref }}"
+
+      - name: Look around before checkout
+        run: ls -la # Empty: the runner doesn't have your code yet
+
+      - uses: actions/checkout@v7 # A ready-made action that clones your repo onto the runner
+
+      - name: Look around after checkout
+        run: ls -la # Now your repo is there
